@@ -1,41 +1,32 @@
 import 'package:flutter/material.dart';
 import 'package:proyectomuebleria/tema.dart';
 
+// Fondo sencillo y centrado para las pantallas de entrada (elegir persona y PIN)
 class Marco extends StatelessWidget {
-  const Marco({super.key, required this.child});
+  const Marco({super.key, required this.child, this.conFlecha = false});
 
   final Widget child;
+
+  // Muestra la flecha de regreso arriba (además de la del celular)
+  final bool conFlecha;
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: conFlecha
+          ? AppBar(
+        backgroundColor: kFondo,
+        surfaceTintColor: kFondo,
+        iconTheme: const IconThemeData(color: kCafe),
+      )
+          : null,
       body: SafeArea(
-        child: Container(
-          width: double.infinity,
-          height: double.infinity,
-          margin: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            color: kBeige,
-            borderRadius: BorderRadius.circular(30),
-          ),
-          child: Center(
-            child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 18),
-              child: Container(
-                padding: const EdgeInsets.all(24),
-                decoration: BoxDecoration(
-                  color: kTarjeta,
-                  borderRadius: BorderRadius.circular(30),
-                  boxShadow: const [
-                    BoxShadow(
-                      color: Color(0x267C5438),
-                      blurRadius: 24,
-                      offset: Offset(0, 10),
-                    ),
-                  ],
-                ),
-                child: child,
-              ),
+        child: Center(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 420),
+              child: child,
             ),
           ),
         ),

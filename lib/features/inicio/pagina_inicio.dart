@@ -12,29 +12,17 @@ class PaginaInicio extends StatelessWidget {
     return Marco(
       child: Column(
         mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(' Diana', style: titulo(40, color: kCafe)),
-          Text(
-            'MUEBLERÍA',
-            style: texto(
-              13,
-              color: kTextoSuave,
-              peso: FontWeight.w700,
-            ).copyWith(letterSpacing: 5),
-          ),
-          const SizedBox(height: 18),
-          Text('¿Quién eres?', style: texto(19, color: kTextoSuave)),
-          const SizedBox(height: 24),
-          SizedBox(
-            height: MediaQuery.of(context).size.height / 3,
-            child: ListView.builder(
-              itemCount: cuentas.length,
-              itemBuilder: (context, index) {
-                final cuenta = cuentas[index];
-                return CuentaListItem(cuenta: cuenta);
-              },
-            ),
-          ),
+          Image.asset('assets/img/logo.jpeg', height: 64),
+          const SizedBox(height: 16),
+          Text('Mueblería Diana', style: titulo(28, color: kCafe)),
+          const SizedBox(height: 4),
+          Text('Control de producción', style: texto(15, color: kTextoSuave)),
+          const SizedBox(height: 28),
+          Text('¿Quién eres?', style: texto(16, peso: FontWeight.w800)),
+          const SizedBox(height: 12),
+          for (final cuenta in cuentas) CuentaListItem(cuenta: cuenta),
         ],
       ),
     );
